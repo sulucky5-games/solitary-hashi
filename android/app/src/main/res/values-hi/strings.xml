@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Solitary Hashi</string>
+    <string name="back_press_exit">बाहर निकलने के लिए फिर से बैक दबाएं</string>
+</resources>

@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c1926" />
+  <meta name="description" content="혼자쟁이 다리 잇기 (Solitary Hashi) - 1000단계 클래식 하시 섬 연결 논리 퍼즐 · 오늘의 도전 · 오프라인 지원" />
+  <title>혼자쟁이 다리 잇기 · Solitary Hashi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash-screen" class="splash-screen" role="dialog" aria-modal="true" aria-label="혼자쟁이 다리 잇기">
+    <div class="sol-splash-bg-grid" aria-hidden="true"></div>
+    <div class="sol-splash-content">
+      <div class="sol-splash-logo-wrap">
+        <img src="./icons/icon-192.png" alt="혼자쟁이 다리 잇기" class="sol-splash-logo" width="96" height="96" />
+      </div>
+      <p class="sol-splash-kicker">SOLITARY HASHI</p>
+      <h1 class="sol-splash-title" data-i18n="app_title">혼자쟁이 다리 잇기</h1>
+      <p class="sol-splash-subtitle" data-i18n="app_subtitle">1000 단계 클래식 하시 섬 연결 퍼즐 · 오늘의 도전 · 오프라인 지원</p>
+
+      <div id="sol-splash-loader" class="sol-splash-loader">
+        <div class="sol-splash-bar">
+          <div id="sol-splash-bar-fill" class="sol-splash-bar-fill"></div>
+        </div>
+        <span id="sol-splash-status" class="sol-splash-status">다리 잇기 엔진 준비 중...</span>
+      </div>
+
+      <div id="sol-splash-actions" class="sol-splash-actions hidden">
+        <button type="button" id="btn-splash-start" class="sol-splash-btn-primary" data-i18n="splash_start">퍼즐 시작하기</button>
+        <div class="sol-splash-secondary-row">
+          <button type="button" id="btn-splash-stages" class="sol-splash-btn-ghost"><span aria-hidden="true">🎯</span> <span data-i18n="mode_stages">1000 단계 도전</span></button>
+          <button type="button" id="btn-splash-daily" class="sol-splash-btn-ghost"><span aria-hidden="true">★</span> <span data-i18n="mode_daily">오늘의 도전</span></button>
+        </div>
+      </div>
+    </div>
+    <p class="sol-splash-footer">v1.0 · Offline Ready</p>
+  </div>
+
+  <!-- Main App Shell -->
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <span class="brand-icon" aria-hidden="true">🌉</span>
+        <div class="brand-text">
+          <h1 id="app-title-text" data-i18n="app_title">혼자쟁이 다리 잇기</h1>
+          <span id="session-subtitle" class="session-subtitle">Stage #1</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="btn-howto" type="button" class="icon-btn" aria-label="How to Play" title="How to Play">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5" />
+            <path d="M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 3.8" />
+            <circle cx="12" cy="17.2" r="0.7" fill="currentColor" stroke="none" />
+          </svg>
+        </button>
+        <button id="btn-stats" type="button" class="icon-btn" aria-label="Statistics" title="Statistics">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 20V10M12 20V4M6 20v-6" />
+          </svg>
+        </button>
+        <button id="btn-settings" type="button" class="icon-btn" aria-label="Settings" title="Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Bar -->
+    <nav class="mode-bar" aria-label="Game Modes">
+      <button id="btn-mode-stages" type="button" class="mode-pill active" data-mode-tab="stage">
+        <span class="pill-ico">🏆</span>
+        <span data-i18n="mode_stages">1000 단계 도전</span>
+      </button>
+      <button id="btn-mode-daily" type="button" class="mode-pill" data-mode-tab="daily">
+        <span class="pill-ico">📅</span>
+        <span data-i18n="mode_daily">오늘의 도전</span>
+      </button>
+      <button id="btn-mode-free" type="button" class="mode-pill" data-mode-tab="free">
+        <span class="pill-ico">🌊</span>
+        <span data-i18n="mode_free">자유 플레이</span>
+      </button>
+    </nav>
+
+    <!-- Status Bar -->
+    <section class="status-bar" aria-label="Game Status">
+      <div class="stat-box">
+        <span class="stat-label" data-i18n="status_stage">단계</span>
+        <strong id="status-stage-val" class="stat-val">#1</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label" data-i18n="status_moves">이동</span>
+        <strong id="status-moves-val" class="stat-val">0</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label" data-i18n="status_hints">힌트</span>
+        <strong id="status-hints-val" class="stat-val">3</strong>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label" data-i18n="status_time">시간</span>
+        <strong id="status-time-val" class="stat-val">00:00</strong>
+      </div>
+    </section>
+
+    <!-- Live 3-Rule Status Chips -->
+    <section class="rule-chips" aria-label="Hashi Rules Status">
+      <div id="chip-nums" class="rule-chip warn">
+        <span class="chip-dot" aria-hidden="true">●</span>
+        <span data-i18n="rule_island_num">섬 숫자 일치</span>
+      </div>
+      <div id="chip-cross" class="rule-chip ok">
+        <span class="chip-dot" aria-hidden="true">●</span>
+        <span data-i18n="rule_no_cross">다리 교차 금지</span>
+      </div>
+      <div id="chip-conn" class="rule-chip warn">
+        <span class="chip-dot" aria-hidden="true">●</span>
+        <span data-i18n="rule_connected">하나의 네트워크</span>
+      </div>
+    </section>
+
+    <!-- Main Hashi Board -->
+    <main class="board-stage">
+      <div id="hashi-board" class="hashi-board" role="application" aria-label="Hashi Islands Board"></div>
+    </main>
+
+    <!-- Tool Action Bar -->
+    <section class="action-bar" aria-label="Game Controls">
+      <button id="btn-undo" type="button" class="action-btn">
+        <span class="action-ico">↩️</span>
+        <span class="action-label" data-i18n="btn_undo">실행취소</span>
+      </button>
+      <button id="btn-hint" type="button" class="action-btn">
+        <span class="action-ico">💡</span>
+        <span class="action-label" data-i18n="btn_hint">힌트</span>
+        <span id="hint-badge" class="action-badge">3</span>
+      </button>
+      <button id="btn-restart" type="button" class="action-btn">
+        <span class="action-ico">🔄</span>
+        <span class="action-label" data-i18n="btn_restart">다시 시작</span>
+      </button>
+    </section>
+
+    <!-- Sticky Bottom Ad Slot -->
+    <footer id="ad-banner-slot" class="ad-banner-slot" aria-label="Advertisement"></footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Modal: 1000-Stage Challenge -->
+  <div id="modal-stages" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-tall">
+      <div class="modal-header">
+        <div>
+          <h2 data-i18n="modal_stages_title">1000 단계 도전</h2>
+          <p id="stages-sub-text" class="modal-sub"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-stages" aria-label="Close">✕</button>
+      </div>
+      <div id="stage-chapter-tabs" class="chapter-tabs"></div>
+      <div id="stage-subpage-tabs" class="subpage-tabs"></div>
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
+  </div>
+
+  <!-- Modal: Daily Calendar & Archive -->
+  <div id="modal-daily" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-tall">
+      <div class="modal-header">
+        <div>
+          <h2 data-i18n="modal_daily_title">오늘의 다리 잇기 캘린더</h2>
+          <p class="modal-sub" data-i18n="modal_daily_sub">매일 새로운 다리 잇기 퍼즐에 도전하고 연속 기록을 이어가세요</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-daily" aria-label="Close">✕</button>
+      </div>
+      <button id="btn-play-today" type="button" class="btn-primary full-width daily-today-btn"></button>
+      <div class="calendar-box">
+        <div class="calendar-nav">
+          <button id="cal-prev" type="button" class="cal-nav-btn" aria-label="Previous Month">‹</button>
+          <strong id="cal-month-label"></strong>
+          <button id="cal-next" type="button" class="cal-nav-btn" aria-label="Next Month">›</button>
+        </div>
+        <div id="cal-weekdays" class="cal-weekdays"></div>
+        <div id="cal-grid" class="cal-grid"></div>
+      </div>
+      <div class="daily-saves-section">
+        <h3 data-i18n="daily_saved_list_title">최근 플레이 / 이어하기</h3>
+        <div id="daily-saves-list" class="daily-saves-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Free Play Selector -->
+  <div id="modal-free" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 data-i18n="modal_free_title">자유 플레이 선택</h2>
+          <p class="modal-sub" data-i18n="modal_free_sub">원하는 보드 크기를 선택해 무제한으로 다리 잇기를 즐기세요.</p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-free" aria-label="Close">✕</button>
+      </div>
+      <div class="free-size-grid">
+        <button type="button" class="free-diff-card" data-size="5">
+          <span class="fdc-ico">🏝️</span>
+          <div class="fdc-body">
+            <strong>5×5</strong>
+            <span data-i18n="ch_1_name">입문</span>
+          </div>
+        </button>
+        <button type="button" class="free-diff-card active" data-size="6">
+          <span class="fdc-ico">🌊</span>
+          <div class="fdc-body">
+            <strong>6×6</strong>
+            <span data-i18n="ch_2_name">초급</span>
+          </div>
+        </button>
+        <button type="button" class="free-diff-card" data-size="7">
+          <span class="fdc-ico">🌉</span>
+          <div class="fdc-body">
+            <strong>7×7</strong>
+            <span data-i18n="ch_3_name">중급</span>
+          </div>
+        </button>
+        <button type="button" class="free-diff-card" data-size="8">
+          <span class="fdc-ico">🧭</span>
+          <div class="fdc-body">
+            <strong>8×8</strong>
+            <span data-i18n="ch_4_name">고급·마스터</span>
+          </div>
+        </button>
+      </div>
+      <button id="btn-free-start" type="button" class="btn-primary full-width" data-i18n="btn_play">플레이</button>
+    </div>
+  </div>
+
+  <!-- Modal: Victory -->
+  <div id="modal-victory" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-center">
+      <div id="victory-stars" class="victory-stars" aria-label="Stars">★★★</div>
+      <h2 id="victory-title" data-i18n="modal_victory_title">모든 섬이 연결되었습니다!</h2>
+      <p id="victory-sub" class="modal-sub"></p>
+      <div class="victory-stats">
+        <div class="v-stat">
+          <span data-i18n="victory_time">소요 시간</span>
+          <strong id="victory-time-val">00:00</strong>
+        </div>
+        <div class="v-stat">
+          <span data-i18n="victory_moves">이동 횟수</span>
+          <strong id="victory-moves-val">0</strong>
+        </div>
+        <div class="v-stat">
+          <span data-i18n="victory_hints">힌트 사용</span>
+          <strong id="victory-hints-val">0</strong>
+        </div>
+      </div>
+      <div class="modal-actions-stack">
+        <button id="btn-victory-next" type="button" class="btn-primary full-width" data-i18n="btn_next_stage">다음 스테이지</button>
+        <button id="btn-victory-close" type="button" class="btn-secondary full-width" data-close-modal="modal-victory" data-i18n="btn_close">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Stats -->
+  <div id="modal-stats" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="modal_stats_title">나의 다리 잇기 통계</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-stats" aria-label="Close">✕</button>
+      </div>
+      <div id="stats-grid" class="stats-grid"></div>
+      <button id="btn-reset-stats" type="button" class="btn-danger-outline full-width" data-i18n="btn_reset_stats">기록 초기화</button>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 data-i18n="modal_settings_title">설정</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-settings" aria-label="Close">✕</button>
+      </div>
+      <div class="settings-list">
+        <div class="setting-row">
+          <span data-i18n="setting_sound">효과음</span>
+          <label class="switch">
+            <input id="toggle-sound" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span data-i18n="setting_conflicts">규칙 상태 실시간 표시</span>
+          <label class="switch">
+            <input id="toggle-conflicts" type="checkbox" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="setting_language">언어</span>
+          <div class="segmented" id="lang-options">
+            <button type="button" class="seg-btn" data-lang="ko">한국어</button>
+            <button type="button" class="seg-btn" data-lang="en">English</button>
+            <button type="button" class="seg-btn" data-lang="ja">日本語</button>
+            <button type="button" class="seg-btn" data-lang="zh">中文</button>
+            <button type="button" class="seg-btn" data-lang="es">Español</button>
+            <button type="button" class="seg-btn" data-lang="pt">Português</button>
+            <button type="button" class="seg-btn" data-lang="fr">Français</button>
+            <button type="button" class="seg-btn" data-lang="de">Deutsch</button>
+            <button type="button" class="seg-btn" data-lang="hi">हिन्दी</button>
+            <button type="button" class="seg-btn" data-lang="id">Indonesia</button>
+            <button type="button" class="seg-btn" data-lang="ru">Русский</button>
+          </div>
+        </div>
+        <div class="setting-group">
+          <span class="setting-label" data-i18n="setting_theme">테마</span>
+          <div class="segmented" id="theme-options">
+            <button type="button" class="seg-btn" data-theme-val="dark" data-i18n="theme_dark">다크</button>
+            <button type="button" class="seg-btn" data-theme-val="light" data-i18n="theme_light">라이트</button>
+            <button type="button" class="seg-btn" data-theme-val="sepia" data-i18n="theme_sepia">세피아</button>
+          </div>
+        </div>
+        <div class="setting-footer">
+          <a href="privacy.html" target="_blank" rel="noopener" data-i18n="setting_privacy">개인정보처리방침</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: How to Play -->
+  <div id="modal-howto" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="howto-modal-title">
+    <div class="modal-card howto-card">
+      <div class="modal-header">
+        <h2 id="howto-modal-title" data-i18n="howto_title">게임 방법</h2>
+        <button type="button" class="modal-close" data-close-modal="modal-howto" aria-label="Close">✕</button>
+      </div>
+
+      <!-- Bespoke Hashi SVG Mini-Diagram (Single & Double Bridges connecting Islands) -->
+      <div class="howto-diagram" aria-hidden="true">
+        <svg class="howto-hashi-svg" viewBox="0 0 260 118" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="256" height="114" rx="14" fill="var(--board-bg)" stroke="var(--border)" stroke-width="1.5" />
+          <!-- Subtle water wave dots -->
+          <circle cx="44" cy="34" r="2" fill="var(--accent)" opacity="0.25" />
+          <circle cx="130" cy="34" r="2" fill="var(--accent)" opacity="0.25" />
+          <circle cx="216" cy="34" r="2" fill="var(--accent)" opacity="0.25" />
+          <circle cx="44" cy="86" r="2" fill="var(--accent)" opacity="0.25" />
+          <circle cx="130" cy="86" r="2" fill="var(--accent)" opacity="0.25" />
+          <circle cx="216" cy="86" r="2" fill="var(--accent)" opacity="0.25" />
+
+          <!-- Double horizontal bridge: (44,34) <-> (130,34) -->
+          <line x1="44" y1="30" x2="130" y2="30" stroke="var(--gold-bright)" stroke-width="3.6" stroke-linecap="round" />
+          <line x1="44" y1="38" x2="130" y2="38" stroke="var(--gold-bright)" stroke-width="3.6" stroke-linecap="round" />
+
+          <!-- Single horizontal bridge: (130,34) <-> (216,34) -->
+          <line x1="130" y1="34" x2="216" y2="34" stroke="var(--gold-bright)" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Single vertical bridge: (44,34) <-> (44,86) -->
+          <line x1="44" y1="34" x2="44" y2="86" stroke="var(--gold-bright)" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Double vertical bridge: (130,34) <-> (130,86) -->
+          <line x1="126" y1="34" x2="126" y2="86" stroke="var(--gold-bright)" stroke-width="3.6" stroke-linecap="round" />
+          <line x1="134" y1="34" x2="134" y2="86" stroke="var(--gold-bright)" stroke-width="3.6" stroke-linecap="round" />
+
+          <!-- Single horizontal bridge: (130,86) <-> (216,86) -->
+          <line x1="130" y1="86" x2="216" y2="86" stroke="var(--gold-bright)" stroke-width="4" stroke-linecap="round" />
+
+          <!-- Island (44,34) = 3 (2 right + 1 down) -->
+          <circle cx="44" cy="34" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="44" y="40" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">3</text>
+
+          <!-- Island (130,34) = 5 (2 left + 1 right + 2 down) -->
+          <circle cx="130" cy="34" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="130" y="40" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">5</text>
+
+          <!-- Island (216,34) = 1 (1 left) -->
+          <circle cx="216" cy="34" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="216" y="40" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">1</text>
+
+          <!-- Island (44,86) = 1 (1 up) -->
+          <circle cx="44" cy="86" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="44" y="92" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">1</text>
+
+          <!-- Island (130,86) = 3 (2 up + 1 right) -->
+          <circle cx="130" cy="86" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="130" y="92" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">3</text>
+
+          <!-- Island (216,86) = 1 (1 left) -->
+          <circle cx="216" cy="86" r="16" fill="var(--island-sat-bg)" stroke="var(--success)" stroke-width="2.6" />
+          <text x="216" y="92" text-anchor="middle" fill="var(--island-sat-text)" font-size="16" font-weight="900">1</text>
+        </svg>
+      </div>
+
+      <!-- 3 Numbered Rules -->
+      <ol class="howto-rules">
+        <li class="howto-rule-item">
+          <span class="howto-rule-num">1</span>
+          <span class="howto-rule-text" data-i18n="howto_rule_1">각 섬의 숫자만큼 가로 또는 세로로 이웃한 섬과 다리를 연결하세요.</span>
+        </li>
+        <li class="howto-rule-item">
+          <span class="howto-rule-num">2</span>
+          <span class="howto-rule-text" data-i18n="howto_rule_2">두 섬 사이에는 최대 2개의 다리까지 놓을 수 있으며, 다리는 서로 교차하거나 다른 섬을 통과할 수 없습니다.</span>
+        </li>
+        <li class="howto-rule-item">
+          <span class="howto-rule-num">3</span>
+          <span class="howto-rule-text" data-i18n="howto_rule_3">모든 섬이 다리를 통해 하나의 연결된 네트워크를 이루어야 합니다.</span>
+        </li>
+      </ol>
+
+      <!-- Tip Box -->
+      <div class="howto-tip">
+        <span class="howto-tip-ico" aria-hidden="true">💡</span>
+        <p class="howto-tip-text" data-i18n="howto_tip">섬을 탭한 뒤 이웃 섬을 탭하거나, 섬에서 이웃 섬으로 드래그하거나, 두 섬 사이의 점선을 탭해 다리(1개 → 2개 → 삭제)를 빠르게 전환하세요.</p>
+      </div>
+
+      <button type="button" class="btn-primary full-width" data-close-modal="modal-howto" data-i18n="howto_ok">확인</button>
+    </div>
+  </div>
+
+  <!-- Demo Ad Overlay -->
+  <div id="ad-overlay" class="ad-overlay hidden" role="dialog" aria-modal="true">
+    <div class="ad-overlay-card">
+      <div class="ad-overlay-top">
+        <span id="ad-overlay-badge" class="ad-badge">AD</span>
+        <span id="ad-overlay-timer" class="ad-timer">5초</span>
+      </div>
+      <div class="ad-overlay-body">
+        <strong id="ad-overlay-brand" class="ad-brand">Sponsor</strong>
+        <h3 id="ad-overlay-headline" class="ad-headline"></h3>
+        <p id="ad-overlay-sub" class="ad-sub"></p>
+      </div>
+      <div class="ad-progress-track">
+        <div id="ad-overlay-progress-fill" class="ad-progress-fill"></div>
+      </div>
+      <button id="ad-overlay-close" type="button" class="ad-close-btn">닫기</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js?v=1"></script>
+  <!-- SOLITARY-SPLASH-LOADER -->
+  <script>
+    (function () {
+      const lang = (document.documentElement.lang || navigator.language || 'ko').toLowerCase();
+      const STEPS_MAP = {
+        ko: ['다리 잇기 엔진 준비 중...', '1000 단계 섬 지도 불러오는 중...', '준비 완료!'],
+        en: ['Preparing Hashi engine...', 'Loading 1000-stage islands...', 'Ready!'],
+        ja: ['橋をかけろエンジン準備中...', '1000ステージを読み込み中...', '準備完了！'],
+        zh: ['正在准备连桥引擎...', '正在加载1000关岛屿...', '准备就绪！'],
+        es: ['Preparando motor Hashi...', 'Cargando 1000 niveles...', '¡Listo!'],
+        pt: ['Preparando motor Hashi...', 'Carregando 1000 fases...', 'Pronto!'],
+        fr: ['Préparation du moteur Hashi...', 'Chargement des 1000 niveaux...', 'Prêt !'],
+        de: ['Starte Hashi-Engine...', 'Lade 1000 Stufen...', 'Bereit!'],
+        hi: ['हाशी इंजन तैयार हो रहा है...', '1000 चरण लोड हो रहे हैं...', 'तैयार!'],
+        id: ['Menyiapkan mesin Hashi...', 'Memuat 1000 level...', 'Siap!'],
+        ru: ['Подготовка движка Хаси...', 'Загрузка 1000 уровней...', 'Готово!'],
+      };
+      const code = lang.startsWith('in') ? 'id' : lang.slice(0, 2);
+      const STEPS = STEPS_MAP[code] || STEPS_MAP.ko;
+
+      const fill = document.getElementById('sol-splash-bar-fill');
+      const status = document.getElementById('sol-splash-status');
+      const loader = document.getElementById('sol-splash-loader');
+      const actions = document.getElementById('sol-splash-actions');
+      if (!fill || !loader || !actions) return;
+
+      [
+        { pct: 35, text: STEPS[0], delay: 160 },
+        { pct: 75, text: STEPS[1], delay: 480 },
+        { pct: 100, text: STEPS[2], delay: 820 },
+      ].forEach((s) => {
+        setTimeout(() => {
+          fill.style.width = s.pct + '%';
+          if (status) status.textContent = s.text;
+        }, s.delay);
+      });
+
+      setTimeout(() => {
+        loader.classList.add('hidden');
+        actions.classList.remove('hidden');
+      }, 1000);
+    })();
+  </script>
+  <!-- SOLITARY-HOME-NAV -->
+  <script>
+    (function () {
+      const RESUME_LABELS = {
+        ko: '이어서 하기',
+        en: 'Continue',
+        ja: '続きからプレイ',
+        zh: '继续游戏',
+        es: 'Continuar',
+        pt: 'Continuar',
+        fr: 'Continuer',
+        de: 'Fortsetzen',
+        hi: 'जारी रखें',
+        id: 'Lanjutkan',
+        ru: 'Продолжить',
+      };
+
+      const START_LABELS = {
+        ko: '퍼즐 시작하기',
+        en: 'Start Puzzle',
+        ja: 'パズルを始める',
+        zh: '开始解谜',
+        es: 'Iniciar Puzle',
+        pt: 'Iniciar Puzzle',
+        fr: 'Commencer',
+        de: 'Rätsel Starten',
+        hi: 'पहेली शुरू करें',
+        id: 'Mulai Teka-Teki',
+        ru: 'Начать Игру',
+      };
+
+      function getLangCode() {
+        const lang = (document.documentElement.lang || navigator.language || 'ko').toLowerCase();
+        return lang.startsWith('in') ? 'id' : lang.slice(0, 2);
+      }
+
+      function hasSavedInProgress() {
+        try {
+          const raw = localStorage.getItem('honja_hashi_active_game_v1');
+          if (!raw) return false;
+          const obj = JSON.parse(raw);
+          if (!obj || obj.completed) return false;
+          return (obj.activeBridgeCount || 0) > 0 || (obj.moves || 0) > 0;
+        } catch {
+          return false;
+        }
+      }
+
+      function updateSplashPlayLabel(forceResume) {
+        const btn = document.getElementById('btn-splash-start');
+        if (!btn) return;
+        const code = getLangCode();
+        if (forceResume || hasSavedInProgress()) {
+          btn.setAttribute('data-i18n', 'splash_continue');
+          btn.textContent = RESUME_LABELS[code] || RESUME_LABELS.ko;
+        } else {
+          btn.setAttribute('data-i18n', 'splash_start');
+          btn.textContent = START_LABELS[code] || START_LABELS.ko;
+        }
+      }
+
+      function goHomeSplash() {
+        const splash = document.getElementById('splash-screen');
+        if (!splash) return;
+        document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+        const solLoader = document.getElementById('sol-splash-loader');
+        const solActions = document.getElementById('sol-splash-actions');
+        if (solLoader) solLoader.classList.add('hidden');
+        if (solActions) solActions.classList.remove('hidden');
+
+        if (window.__hashiApp) {
+          window.__hashiApp.splashVisible = true;
+          window.__hashiApp.saveState?.();
+        }
+        updateSplashPlayLabel(hasSavedInProgress() || Boolean(window.__solitaryVictoryNextPending));
+        splash.classList.remove('hidden', 'fade-out');
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        setTimeout(() => updateSplashPlayLabel(false), 140);
+        const targets = document.querySelectorAll('header .brand-group');
+        targets.forEach((el) => {
+          el.setAttribute('role', 'button');
+          el.setAttribute('tabindex', '0');
+          el.setAttribute('title', 'Home');
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            goHomeSplash();
+          });
+          el.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goHomeSplash();
+            }
+          });
+        });
+      });
+    })();
+  </script>
+  <!-- SOLITARY-BACK-NAV -->
+  <script>
+    (function () {
+      if (typeof window.__solitaryHandleBack === 'function') return;
+
+      function isVisible(el) {
+        if (!el) return false;
+        if (el.classList.contains('hidden') || el.classList.contains('fade-out')) return false;
+        const st = window.getComputedStyle(el);
+        return st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0';
+      }
+
+      function getOpenModal() {
+        const modals = document.querySelectorAll('.modal-backdrop, .modal-overlay');
+        for (let i = modals.length - 1; i >= 0; i--) {
+          if (isVisible(modals[i])) return modals[i];
+        }
+        return null;
+      }
+
+      function handleAppBack() {
+        const adOverlay = document.getElementById('ad-overlay');
+        if (isVisible(adOverlay)) {
+          return 'handled';
+        }
+
+        const openModal = getOpenModal();
+        if (openModal) {
+          const closeBtn = openModal.querySelector('[data-close-modal], [data-close], .modal-close');
+          if (closeBtn && typeof closeBtn.click === 'function') {
+            closeBtn.click();
+          }
+          if (isVisible(openModal)) {
+            openModal.classList.add('hidden');
+            openModal.classList.remove('open', 'show');
+          }
+          return 'handled';
+        }
+
+        const splash = document.getElementById('splash-screen');
+        if (splash && isVisible(splash)) {
+          return 'exit';
+        }
+
+        const homeTarget = document.querySelector(
+          '#btn-brand-home, #btn-home, header .brand, header .brand-btn, header .brand-wrap, header .brand-group'
+        );
+        if (homeTarget && typeof homeTarget.click === 'function') {
+          homeTarget.click();
+        }
+        if (splash && !isVisible(splash)) {
+          document.querySelectorAll('.modal-backdrop').forEach((m) => m.classList.add('hidden'));
+          const loader = document.getElementById('sol-splash-loader');
+          const actions = document.getElementById('sol-splash-actions');
+          if (loader) loader.classList.add('hidden');
+          if (actions) actions.classList.remove('hidden');
+          splash.classList.remove('hidden', 'fade-out');
+        }
+        return 'handled';
+      }
+
+      window.__solitaryHandleBack = handleAppBack;
+      window.__handleAppBack = handleAppBack;
+
+      if (!window.AndroidAdMob && window.history && typeof window.history.pushState === 'function') {
+        let wasSplashVisible = true;
+        let hadModalOpen = false;
+        let handlingPop = false;
+
+        function pushNav(tag) {
+          if (handlingPop) return;
+          try {
+            window.history.pushState({ solitaryNav: tag }, '', window.location.href);
+          } catch {}
+        }
+
+        function syncHistoryState() {
+          const splash = document.getElementById('splash-screen');
+          const splashNow = Boolean(splash && isVisible(splash));
+          const modalNow = Boolean(getOpenModal());
+          if (wasSplashVisible && !splashNow) {
+            pushNav('game');
+          }
+          if (!hadModalOpen && modalNow) {
+            pushNav('modal');
+          }
+          wasSplashVisible = splashNow;
+          hadModalOpen = modalNow;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+          const splash = document.getElementById('splash-screen');
+          wasSplashVisible = Boolean(splash && isVisible(splash));
+          const observer = new MutationObserver(syncHistoryState);
+          if (splash) {
+            observer.observe(splash, { attributes: true, attributeFilter: ['class', 'style'] });
+          }
+          document.querySelectorAll('.modal-backdrop, .modal-overlay').forEach((m) => {
+            observer.observe(m, { attributes: true, attributeFilter: ['class', 'style'] });
+          });
+        });
+
+        window.addEventListener('popstate', () => {
+          handlingPop = true;
+          try {
+            handleAppBack();
+          } finally {
+            setTimeout(() => {
+              handlingPop = false;
+              const splash = document.getElementById('splash-screen');
+              wasSplashVisible = Boolean(splash && isVisible(splash));
+              hadModalOpen = Boolean(getOpenModal());
+            }, 60);
+          }
+        });
+      }
+    })();
+  </script>
+  <!-- SOLITARY-VICTORY-CLOSE-HOME -->
+  <script>
+    (function () {
+      const CHOOSER_MODAL_IDS = new Set(['modal-stages', 'modal-daily', 'modal-free']);
+
+      function isVisible(el) {
+        if (!el) return false;
+        if (el.classList.contains('hidden') || el.classList.contains('fade-out')) return false;
+        const st = window.getComputedStyle(el);
+        return st.display !== 'none' && st.visibility !== 'hidden' && st.opacity !== '0';
+      }
+
+      function isCloseButton(btn) {
+        if (!btn) return false;
+        const id = (btn.id || '').toLowerCase();
+        return (
+          id === 'btn-victory-close' ||
+          id.endsWith('-close') ||
+          id.endsWith('-cancel') ||
+          btn.classList.contains('modal-close') ||
+          btn.hasAttribute('data-close') ||
+          btn.hasAttribute('data-close-modal')
+        );
+      }
+
+      function hasAnyOtherOpenModal(excludeEl) {
+        const modals = document.querySelectorAll('.modal-backdrop, .modal-overlay');
+        for (const m of modals) {
+          if (m !== excludeEl && isVisible(m)) return true;
+        }
+        return false;
+      }
+
+      function findVisibleChooserModal() {
+        for (const id of CHOOSER_MODAL_IDS) {
+          const el = document.getElementById(id);
+          if (el && isVisible(el)) return el;
+        }
+        return null;
+      }
+
+      function goToMainPage() {
+        window.__solitaryVictoryNextPending = true;
+        const homeTarget = document.querySelector('header .brand-group');
+        if (homeTarget && typeof homeTarget.click === 'function') {
+          homeTarget.click();
+        }
+        const splash = document.getElementById('splash-screen');
+        if (splash && !isVisible(splash)) {
+          document.querySelectorAll('.modal-backdrop, .modal-overlay').forEach((m) => m.classList.add('hidden'));
+          const loader = document.getElementById('sol-splash-loader');
+          const actions = document.getElementById('sol-splash-actions');
+          if (loader) loader.classList.add('hidden');
+          if (actions) actions.classList.remove('hidden');
+          splash.classList.remove('hidden', 'fade-out');
+        }
+      }
+
+      function dismissSplashForNext() {
+        const splash = document.getElementById('splash-screen');
+        if (splash) {
+          splash.classList.add('fade-out');
+          setTimeout(() => {
+            if (splash.classList.contains('fade-out')) {
+              splash.classList.add('hidden');
+            }
+          }, 360);
+        }
+        if (window.__hashiApp) {
+          window.__hashiApp.splashVisible = false;
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        const victoryEl = document.getElementById('modal-victory');
+        if (!victoryEl) return;
+
+        let wasVisible = isVisible(victoryEl);
+        let actionClickTs = 0;
+
+        let awaitingContinueModal = false;
+        let awaitingClearTimer = null;
+        let pendingDismissTimer = null;
+        let pendingReturnModal = null;
+        let pendingModalWasVisible = false;
+        let pendingModalActionTs = 0;
+
+        function clearAwaitingContinue() {
+          awaitingContinueModal = false;
+          if (awaitingClearTimer) {
+            clearTimeout(awaitingClearTimer);
+            awaitingClearTimer = null;
+          }
+        }
+
+        function scheduleClearAwaitingContinue() {
+          if (awaitingClearTimer) clearTimeout(awaitingClearTimer);
+          awaitingClearTimer = setTimeout(() => {
+            const adOverlay = document.getElementById('ad-overlay');
+            if (adOverlay && isVisible(adOverlay)) {
+              scheduleClearAwaitingContinue();
+              return;
+            }
+            awaitingContinueModal = false;
+            awaitingClearTimer = null;
+          }, 900);
+        }
+
+        function attachPendingModal(modalEl) {
+          clearAwaitingContinue();
+          if (pendingDismissTimer) {
+            clearTimeout(pendingDismissTimer);
+            pendingDismissTimer = null;
+          }
+          pendingReturnModal = modalEl;
+          pendingModalWasVisible = true;
+          pendingModalActionTs = 0;
+        }
+
+        victoryEl.addEventListener(
+          'click',
+          (e) => {
+            const btn = e.target && e.target.closest ? e.target.closest('button') : null;
+            if (!btn) return;
+            if (isCloseButton(btn)) {
+              actionClickTs = 0;
+            } else {
+              actionClickTs = Date.now();
+              window.__solitaryVictoryNextPending = false;
+            }
+          },
+          true
+        );
+
+        const victoryObserver = new MutationObserver(() => {
+          const nowVisible = isVisible(victoryEl);
+          if (wasVisible && !nowVisible) {
+            const byActionBtn = Date.now() - actionClickTs < 450;
+            if (!byActionBtn && !hasAnyOtherOpenModal(victoryEl)) {
+              setTimeout(() => {
+                if (!isVisible(victoryEl) && !hasAnyOtherOpenModal(victoryEl)) {
+                  goToMainPage();
+                }
+              }, 30);
+            }
+          }
+          wasVisible = nowVisible;
+        });
+        victoryObserver.observe(victoryEl, { attributes: true, attributeFilter: ['class', 'style'] });
+
+        CHOOSER_MODAL_IDS.forEach((id) => {
+          const modalEl = document.getElementById(id);
+          if (!modalEl) return;
+
+          modalEl.addEventListener(
+            'click',
+            (e) => {
+              if (pendingReturnModal !== modalEl) return;
+              if (e.target === modalEl) {
+                pendingModalActionTs = 0;
+                return;
+              }
+              const btn =
+                e.target && e.target.closest
+                  ? e.target.closest('button, [role="button"], [data-stage], [data-date], [data-size]')
+                  : null;
+              if (!btn) return;
+              if (isCloseButton(btn)) {
+                pendingModalActionTs = 0;
+              } else {
+                pendingModalActionTs = Date.now();
+              }
+            },
+            true
+          );
+
+          const modalObserver = new MutationObserver(() => {
+            const nowVisible = isVisible(modalEl);
+            if (nowVisible && awaitingContinueModal) {
+              attachPendingModal(modalEl);
+              return;
+            }
+            if (pendingReturnModal === modalEl) {
+              if (pendingModalWasVisible && !nowVisible) {
+                const byActionBtn = Date.now() - pendingModalActionTs < 450;
+                pendingReturnModal = null;
+                pendingModalWasVisible = false;
+                if (byActionBtn) {
+                  window.__solitaryVictoryNextPending = false;
+                  dismissSplashForNext();
+                } else if (!hasAnyOtherOpenModal(modalEl)) {
+                  setTimeout(() => {
+                    if (!isVisible(modalEl) && !hasAnyOtherOpenModal(modalEl)) {
+                      goToMainPage();
+                    }
+                  }, 30);
+                }
+              } else {
+                pendingModalWasVisible = nowVisible;
+              }
+            }
+          });
+          modalObserver.observe(modalEl, { attributes: true, attributeFilter: ['class', 'style'] });
+        });
+
+        document.addEventListener(
+          'keydown',
+          (e) => {
+            if (e.key === 'Escape') {
+              actionClickTs = 0;
+              pendingModalActionTs = 0;
+            }
+          },
+          true
+        );
+
+        const playBtn = document.getElementById('btn-splash-start');
+        if (playBtn) {
+          playBtn.addEventListener(
+            'click',
+            (e) => {
+              if (!window.__solitaryVictoryNextPending) return;
+              const nextBtn = document.getElementById('btn-victory-next');
+              if (!nextBtn) return;
+              window.__solitaryVictoryNextPending = false;
+              e.preventDefault();
+              e.stopImmediatePropagation();
+              awaitingContinueModal = true;
+              scheduleClearAwaitingContinue();
+              nextBtn.click();
+              const openedNow = findVisibleChooserModal();
+              if (openedNow) {
+                attachPendingModal(openedNow);
+              } else {
+                pendingDismissTimer = setTimeout(() => {
+                  pendingDismissTimer = null;
+                  if (pendingReturnModal) return;
+                  const openedLater = findVisibleChooserModal();
+                  if (openedLater) {
+                    attachPendingModal(openedLater);
+                    return;
+                  }
+                  dismissSplashForNext();
+                }, 40);
+              }
+            },
+            true
+          );
+        }
+
+        ['btn-splash-stages', 'btn-splash-daily'].forEach((id) => {
+          document.getElementById(id)?.addEventListener(
+            'click',
+            () => {
+              window.__solitaryVictoryNextPending = false;
+              clearAwaitingContinue();
+              pendingReturnModal = null;
+              pendingModalWasVisible = false;
+            },
+            true
+          );
+        });
+      });
+    })();
+  </script>
+
+<!-- SOLITARY-SPLASH-TITLE-WRAP -->
+<style>
+  .sol-splash-title, .splash-title {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+</style>
+<script>
+(function () {
+  function formatSplashTitle(el) {
+    if (!el) return;
+    var raw = (el.textContent || '').trim();
+    if (raw.indexOf('혼자쟁이 ') !== 0) return;
+    var rest = raw.slice('혼자쟁이 '.length);
+    if (rest.indexOf(' ') === -1) return;
+    var formatted = '혼자쟁이 ' + rest.replace(/ +/g, '\u00A0');
+    if (el.textContent !== formatted) {
+      el.textContent = formatted;
+    }
+  }
+  function attach() {
+    var el = document.querySelector('.sol-splash-title, .splash-title');
+    if (!el) return;
+    formatSplashTitle(el);
+    var obs = new MutationObserver(function () { formatSplashTitle(el); });
+    obs.observe(el, { childList: true, characterData: true, subtree: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', attach);
+  } else {
+    attach();
+  }
+})();
+</script>
+
+</body>
+</html>

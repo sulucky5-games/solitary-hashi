@@ -1,0 +1,16 @@
+# Build outputs & sensitive credentials
+dist/*.apk
+dist/*.aab
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+android/keystore.properties
+android/admob.properties
+android/*.jks
+android/*.keystore
+icons/_chrome_tmp/
+icons/_fullbleed_tmp.svg
+.DS_Store
+Thumbs.db

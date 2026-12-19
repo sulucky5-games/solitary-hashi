@@ -1,0 +1,272 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="빛나는 섬들 사이에 나무 다리를 놓는 혼자쟁이 아이">
+  <defs>
+    <!-- Deep Ocean Navy wall matching Solitary Hashi theme -->
+    <linearGradient id="wallGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#07131f"/>
+      <stop offset="55%" stop-color="#0c1926"/>
+      <stop offset="100%" stop-color="#122b40"/>
+    </linearGradient>
+
+    <!-- Warm desk lamp glow -->
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef08a" stop-opacity="0.72"/>
+      <stop offset="45%" stop-color="#06b6d4" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Ocean teal glow from Hashi board -->
+    <radialGradient id="boardGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.42"/>
+      <stop offset="65%" stop-color="#22d3ee" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Deep ocean desk surface -->
+    <linearGradient id="tableGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10293d"/>
+      <stop offset="45%" stop-color="#0b1e2e"/>
+      <stop offset="100%" stop-color="#06111c"/>
+    </linearGradient>
+
+    <!-- Glowing island disc -->
+    <radialGradient id="islandGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ecfeff"/>
+      <stop offset="65%" stop-color="#cffafe"/>
+      <stop offset="100%" stop-color="#67e8f9"/>
+    </radialGradient>
+
+    <!-- Warm golden wooden bridge -->
+    <linearGradient id="bridgeGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+
+    <!-- Hoodie gradient (Solitary series mascot) -->
+    <linearGradient id="hoodieGrad" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#e0a558"/>
+      <stop offset="50%" stop-color="#b5763e"/>
+      <stop offset="100%" stop-color="#6b422b"/>
+    </linearGradient>
+
+    <!-- Skin tone gradient -->
+    <linearGradient id="skinGrad" x1="0.2" y1="0.1" x2="0.8" y2="0.95">
+      <stop offset="0%" stop-color="#f7cfb0"/>
+      <stop offset="65%" stop-color="#e4b08c"/>
+      <stop offset="100%" stop-color="#c99170"/>
+    </linearGradient>
+
+    <!-- Hair gradient -->
+    <linearGradient id="hairGrad" x1="0.2" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#463738"/>
+      <stop offset="45%" stop-color="#272026"/>
+      <stop offset="100%" stop-color="#141118"/>
+    </linearGradient>
+
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="512" height="512" rx="88"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <!-- Deep Ocean Study Wall -->
+    <rect x="0" y="0" width="512" height="332" fill="url(#wallGrad)"/>
+
+    <!-- Subtle ocean-teal vertical wall stripes -->
+    <g stroke="#06b6d4" stroke-opacity="0.06" stroke-width="14">
+      <line x1="36" y1="0" x2="36" y2="332"/>
+      <line x1="108" y1="0" x2="108" y2="332"/>
+      <line x1="180" y1="0" x2="180" y2="332"/>
+      <line x1="252" y1="0" x2="252" y2="332"/>
+      <line x1="324" y1="0" x2="324" y2="332"/>
+      <line x1="396" y1="0" x2="396" y2="332"/>
+      <line x1="468" y1="0" x2="468" y2="332"/>
+    </g>
+
+    <!-- Floating Hashi Island & Double Bridge Emblem on Left -->
+    <g id="bg-hashi-emblem">
+      <g transform="translate(80, 102) rotate(-10)">
+        <line x1="-22" y1="-5" x2="22" y2="-5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="-22" y1="5" x2="22" y2="5" stroke="#fbbf24" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="-22" cy="0" r="18" fill="#0c1926" stroke="#22d3ee" stroke-width="3"/>
+        <text x="-22" y="7" text-anchor="middle" fill="#ecfeff" font-family="Arial, sans-serif" font-weight="900" font-size="18">2</text>
+        <circle cx="22" cy="0" r="18" fill="#0c1926" stroke="#22d3ee" stroke-width="3"/>
+        <text x="22" y="7" text-anchor="middle" fill="#ecfeff" font-family="Arial, sans-serif" font-weight="900" font-size="18">4</text>
+      </g>
+      <path d="M124 58 L127 66 L135 69 L127 72 L124 80 L121 72 L113 69 L121 66 Z" fill="#22d3ee" opacity="0.9"/>
+      <circle cx="48" cy="154" r="3" fill="#fde68a" opacity="0.8"/>
+    </g>
+
+    <!-- Right Warm Stand Lamp -->
+    <g id="bg-lamp-right">
+      <circle cx="434" cy="112" r="68" fill="url(#lampGlow)"/>
+      <line x1="436" y1="122" x2="436" y2="330" stroke="#3b5a73" stroke-width="6" stroke-linecap="round"/>
+      <polygon points="416,84 456,84 466,120 406,120" fill="#fde68a"/>
+      <polygon points="416,84 456,84 466,120 406,120" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linejoin="round"/>
+      <ellipse cx="436" cy="120" rx="30" ry="5" fill="#fef9c3"/>
+    </g>
+
+    <!-- Cyan Aha Sparkle -->
+    <path d="M362 72 L366 82 L376 86 L366 90 L362 100 L358 90 L348 86 L358 82 Z" fill="#22d3ee" opacity="0.92"/>
+    <circle cx="384" cy="64" r="3" fill="#fbbf24" opacity="0.85"/>
+
+    <!-- Centered Solitary Mascot Child -->
+    <g id="honja-child" transform="translate(256, 260) scale(1.16) translate(-256, -242)">
+      <path
+        d="M192 224
+           C174 246, 172 288, 184 324
+           C212 338, 300 338, 328 324
+           C340 288, 338 246, 320 224
+           C298 210, 214 210, 192 224 Z"
+        fill="url(#hoodieGrad)"
+      />
+      <path d="M192 226 C177 246, 175 282, 183 314" fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round" opacity="0.55"/>
+      <path d="M320 226 C334 246, 336 280, 328 312" fill="none" stroke="#fef08a" stroke-width="2.8" stroke-linecap="round" opacity="0.6"/>
+      <path d="M214 282 L298 282 L308 314 Q256 324 204 314 Z" fill="#8f5932" opacity="0.55"/>
+      <g stroke="#f0e4d2" stroke-width="2.6" stroke-linecap="round" opacity="0.88">
+        <line x1="240" y1="234" x2="236" y2="268"/>
+        <line x1="272" y1="234" x2="276" y2="268"/>
+      </g>
+      <path
+        d="M190 236 C164 256, 160 296, 178 324 L202 314 C190 294, 196 266, 208 248 Z"
+        fill="#c98b49"
+      />
+      <rect x="242" y="210" width="28" height="20" rx="10" fill="#d79f7d"/>
+
+      <g id="child-face">
+        <ellipse cx="182" cy="166" rx="10" ry="14" fill="#e8b490"/>
+        <ellipse cx="330" cy="166" rx="10" ry="14" fill="#d59d7a"/>
+        <circle cx="256" cy="148" r="78" fill="url(#hairGrad)"/>
+        <path
+          d="M186 154
+             C186 112, 216 92, 256 92
+             C296 92, 326 112, 326 154
+             C326 198, 294 222, 256 222
+             C218 222, 186 198, 186 154 Z"
+          fill="url(#skinGrad)"
+        />
+        <ellipse cx="212" cy="184" rx="13" ry="7" fill="#e07a68" opacity="0.28"/>
+        <ellipse cx="300" cy="184" rx="13" ry="7" fill="#e07a68" opacity="0.28"/>
+        <path d="M214 148 Q226 144 238 148" fill="none" stroke="#2c2123" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M274 148 Q286 144 298 148" fill="none" stroke="#2c2123" stroke-width="3.2" stroke-linecap="round"/>
+        <g>
+          <ellipse cx="226" cy="169" rx="9" ry="10.5" fill="#1e1820"/>
+          <circle cx="224" cy="166" r="3" fill="#ffffff" opacity="0.92"/>
+          <ellipse cx="286" cy="169" rx="9" ry="10.5" fill="#1e1820"/>
+          <circle cx="284" cy="166" r="3" fill="#ffffff" opacity="0.92"/>
+        </g>
+        <path d="M254 176 Q256 180 258 176" fill="none" stroke="#b57d5e" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M248 196 Q256 202 264 196" fill="none" stroke="#8f5946" stroke-width="2.6" stroke-linecap="round"/>
+        <g fill="none" stroke="#25212a" stroke-width="3.2">
+          <circle cx="226" cy="168" r="20"/>
+          <circle cx="286" cy="168" r="20"/>
+          <path d="M246 168 Q256 164 266 168"/>
+          <line x1="206" y1="166" x2="188" y2="162"/>
+          <line x1="306" y1="166" x2="324" y2="162"/>
+        </g>
+        <path
+          d="M178 152
+             C176 98, 214 68, 256 68
+             C298 68, 336 98, 334 152
+             C326 132, 314 118, 298 116
+             L292 132
+             L276 112
+             L262 134
+             L244 114
+             L226 134
+             L214 116
+             C198 120, 186 134, 178 152 Z"
+          fill="url(#hairGrad)"
+        />
+        <path d="M250 70 Q258 52 272 62 Q266 70 264 73 Z" fill="#2c2329"/>
+        <path d="M268 74 Q282 62 290 74 Q280 78 274 80 Z" fill="#241d23"/>
+        <path d="M186 132 C188 96, 214 76, 246 74" fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round" opacity="0.55"/>
+        <path d="M324 128 C322 96, 298 76, 268 74" fill="none" stroke="#fde68a" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+      </g>
+    </g>
+
+    <!-- Ocean Desk & Perspective Hashi Island-Bridge Board -->
+    <rect x="0" y="330" width="512" height="182" fill="url(#tableGrad)"/>
+    <line x1="0" y1="330" x2="512" y2="330" stroke="#06b6d4" stroke-width="2.5" opacity="0.6"/>
+    <ellipse cx="256" cy="414" rx="224" ry="98" fill="url(#boardGlow)"/>
+
+    <g id="hashi-board-art">
+      <!-- Board Drop Shadow -->
+      <polygon points="90,348 422,348 472,494 40,494" fill="#02080f" opacity="0.68"/>
+      <!-- Ocean Map Board Frame -->
+      <polygon
+        points="94,340 418,340 466,486 46,486"
+        fill="#0a1f30"
+        stroke="#06b6d4"
+        stroke-opacity="0.78"
+        stroke-width="3.5"
+        stroke-linejoin="round"
+      />
+
+      <!-- Subtle water waves on board -->
+      <path d="M118 398 Q132 392 146 398 T174 398" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.22"/>
+      <path d="M332 456 Q348 450 364 456 T396 456" fill="none" stroke="#22d3ee" stroke-width="2" opacity="0.22"/>
+
+      <!-- Wooden Golden Bridges between Islands -->
+      <!-- Top Double Horizontal Bridge: Left(148,376) <-> Center(256,376) -->
+      <line x1="148" y1="371" x2="256" y2="371" stroke="url(#bridgeGold)" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="148" y1="382" x2="256" y2="382" stroke="url(#bridgeGold)" stroke-width="6.5" stroke-linecap="round"/>
+
+      <!-- Top Single Horizontal Bridge: Center(256,376) <-> Right(364,376) -->
+      <line x1="256" y1="376" x2="364" y2="376" stroke="url(#bridgeGold)" stroke-width="7.5" stroke-linecap="round"/>
+
+      <!-- Left Single Vertical Bridge: (148,376) <-> (124,452) -->
+      <line x1="148" y1="376" x2="124" y2="452" stroke="url(#bridgeGold)" stroke-width="7.5" stroke-linecap="round"/>
+
+      <!-- Center Double Vertical Bridge: (256,376) <-> (256,452) -->
+      <line x1="250" y1="376" x2="249" y2="452" stroke="url(#bridgeGold)" stroke-width="6.5" stroke-linecap="round"/>
+      <line x1="262" y1="376" x2="263" y2="452" stroke="url(#bridgeGold)" stroke-width="6.5" stroke-linecap="round"/>
+
+      <!-- Bottom Single Horizontal Bridge: (256,452) <-> (384,452) -->
+      <line x1="256" y1="452" x2="384" y2="452" stroke="url(#bridgeGold)" stroke-width="8" stroke-linecap="round"/>
+
+      <!-- Glowing Numbered Islands -->
+      <!-- Top-Left Island: 3 -->
+      <ellipse cx="148" cy="376" rx="25" ry="18" fill="url(#islandGrad)" stroke="#06b6d4" stroke-width="3.2"/>
+      <text x="148" y="383" text-anchor="middle" fill="#0c1926" font-family="Arial, sans-serif" font-weight="900" font-size="22">3</text>
+
+      <!-- Top-Center Island: 5 -->
+      <ellipse cx="256" cy="376" rx="26" ry="19" fill="url(#islandGrad)" stroke="#10b981" stroke-width="3.4"/>
+      <text x="256" y="383" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-weight="900" font-size="23">5</text>
+
+      <!-- Top-Right Island: 1 -->
+      <ellipse cx="364" cy="376" rx="25" ry="18" fill="url(#islandGrad)" stroke="#06b6d4" stroke-width="3.2"/>
+      <text x="364" y="383" text-anchor="middle" fill="#0c1926" font-family="Arial, sans-serif" font-weight="900" font-size="22">1</text>
+
+      <!-- Bottom-Left Island: 1 -->
+      <ellipse cx="124" cy="452" rx="28" ry="20" fill="url(#islandGrad)" stroke="#10b981" stroke-width="3.4"/>
+      <text x="124" y="460" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-weight="900" font-size="24">1</text>
+
+      <!-- Bottom-Center Island: 3 -->
+      <ellipse cx="256" cy="452" rx="29" ry="21" fill="url(#islandGrad)" stroke="#10b981" stroke-width="3.4"/>
+      <text x="256" y="460" text-anchor="middle" fill="#065f46" font-family="Arial, sans-serif" font-weight="900" font-size="25">3</text>
+
+      <!-- Bottom-Right Island: 1 -->
+      <ellipse cx="384" cy="452" rx="28" ry="20" fill="url(#islandGrad)" stroke="#fbbf24" stroke-width="3.5"/>
+      <text x="384" y="460" text-anchor="middle" fill="#0c1926" font-family="Arial, sans-serif" font-weight="900" font-size="24">1</text>
+    </g>
+
+    <!-- Left hand resting on board -->
+    <g id="left-hand-steady">
+      <circle cx="176" cy="336" r="14.5" fill="url(#skinGrad)"/>
+      <path d="M166 340 Q176 346 186 340" fill="none" stroke="#c78d6c" stroke-width="2" stroke-linecap="round"/>
+    </g>
+
+    <!-- Right arm & hand placing golden bridge -->
+    <g id="right-arm-placing">
+      <path
+        d="M328 242 C366 262, 384 308, 374 352 L348 346 C356 312, 346 278, 316 260 Z"
+        fill="#a36537"
+      />
+      <path d="M336 248 C362 268, 376 304, 370 342" fill="none" stroke="#e8b26a" stroke-width="2.4" stroke-linecap="round" opacity="0.5"/>
+      <circle cx="364" cy="366" r="23" fill="none" stroke="#22d3ee" stroke-width="2.5" opacity="0.78"/>
+      <circle cx="362" cy="348" r="15.5" fill="url(#skinGrad)"/>
+      <path d="M351 352 Q361 359 372 352" fill="none" stroke="#c78d6c" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
